@@ -13,7 +13,7 @@ git add .
 git status
 git commit -m "initial commit"
 git log
-git remote add origin https://
+git remote add origin https://github.com/username/myproject.git
 git branch -M master
 git push -u origin master
 git clone https://github.com/username/myproject.git
@@ -21,66 +21,85 @@ git reset --hard
 
 
 prog 2
+
 mkdir lab2
 cd lab2
-echo"version 1">file.txt
+git init
+
+echo "version 1" > file.txt
 git add .
-git commit -m " initial commit"
+git commit -m "initial commit"
+
 git checkout -b feature
-echo" feature version ">file1.txt
+
+echo "feature version" > file1.txt
 git add .
-git commit -m " chnage in feature"
+git commit -m "change in feature"
+
 git checkout master
-echo" main version ">file1.txt
+
+echo "main version" > file1.txt
 git add .
-git commit -m " chnage in main"
+git commit -m "change in main"
+
 git merge feature
+
 cat file1.txt
-echo" helll from main and feature branch">file1.txt
+
+echo "hello from main and feature branch" > file1.txt
 git add .
 git commit -m "resolve merge"
+
 git log
 
 
 
-
-
-
-
 prog 3
-sudo apt install openjdk-21-jre-headless (pass-student)
+
+sudo apt update
+sudo apt install openjdk-21-jre-headless -y
+
 java -version
 wget https://get.jenkins.io/war-stable/latest/jenkins.war
 
  ls
- sudo rm jenkins.war
- sudo rm -rf ~/.Jenkins
 java -jar jenkins.war --httpPort=8082
+Then open in browser:
+
+http://localhost:8082
 
 pipeline {
   agent any
-  stages{
-    
-  stage('Clone'){
-    steps{
-      git url:'https://github.com/Krishnananda7/jenkins-simple-demo1.git',
-        branch: 'main'
+
+  stages {
+
+    stage('Clone') {
+      steps {
+        git url: 'https://github.com/Krishnananda7/jenkins-simple-demo1.git', branch: 'main'
+      }
     }
-  }
-  stage('Run Script'){
-    steps{
-      sh 'chmod +x script.sh'
-      sh './script.sh'
+
+    stage('Run Script') {
+      steps {
+        sh 'chmod +x script.sh'
+        sh './script.sh'
+      }
     }
+
   }
-}
 }
 
 
 sudo apt update
 sudo apt install snapd -y
 sudo snap install ngrok
-ngrok http (Jenkins port-no)
+ngrok http 8082 (8082 is example) 
+
+Then ngrok will give you a public URL like:
+
+https://abcd1234.ngrok-free.app
+
+You can open Jenkins from anywhere.
 
    
 
